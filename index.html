@@ -1,0 +1,194 @@
+/tesda-career-quiz
+ └── index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TESDA Career Assessment Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 700px;
+      background: white;
+      margin: auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      text-align: center;
+    }
+
+    .question {
+      margin-bottom: 20px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      margin: 8px 0;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background: #0056b3;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #003d82;
+    }
+
+    #result {
+      display: none;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .restart {
+      background: #28a745;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>TESDA Career Assessment Quiz</h1>
+  <p style="text-align:center;">Answer honestly to find out which TESDA course suits you best.</p>
+
+  <div id="quiz"></div>
+
+  <div id="result">
+    <h2>Your Recommended TESDA Career:</h2>
+    <p id="career"></p>
+    <p id="description"></p>
+    <button class="restart" onclick="location.reload()">Take Quiz Again</button>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      question: "What activity do you enjoy the most?",
+      answers: [
+        { text: "Fixing or repairing machines", career: "automotive" },
+        { text: "Working with wires and electrical tools", career: "electrical" },
+        { text: "Working with metal and tools", career: "welding" },
+        { text: "Cooking or preparing food", career: "cookery" },
+        { text: "Using computers and troubleshooting", career: "css" },
+        { text: "Sewing and designing clothes", career: "dressmaking" }
+      ]
+    },
+    {
+      question: "Which work environment do you prefer?",
+      answers: [
+        { text: "Auto repair shop", career: "automotive" },
+        { text: "Construction or building sites", career: "electrical" },
+        { text: "Workshop or fabrication area", career: "welding" },
+        { text: "Kitchen or restaurant", career: "cookery" },
+        { text: "Office or computer lab", career: "css" },
+        { text: "Tailoring or fashion studio", career: "dressmaking" }
+      ]
+    },
+    {
+      question: "Which skill do you want to develop?",
+      answers: [
+        { text: "Engine and vehicle maintenance", career: "automotive" },
+        { text: "Installing and repairing electrical systems", career: "electrical" },
+        { text: "Metal joining and fabrication", career: "welding" },
+        { text: "Food preparation and service", career: "cookery" },
+        { text: "Computer networking and repair", career: "css" },
+        { text: "Garment construction and design", career: "dressmaking" }
+      ]
+    }
+  ];
+
+  const scores = {
+    automotive: 0,
+    electrical: 0,
+    welding: 0,
+    cookery: 0,
+    css: 0,
+    dressmaking: 0
+  };
+
+  const careerInfo = {
+    automotive: {
+      name: "Automotive Servicing NC II",
+      desc: "Ideal for individuals who enjoy repairing vehicles, engines, and mechanical systems."
+    },
+    electrical: {
+      name: "Electrical Installation and Maintenance NC II",
+      desc: "Best for those interested in electrical wiring, safety systems, and technical installations."
+    },
+    welding: {
+      name: "Shielded Metal Arc Welding (SMAW) NC II",
+      desc: "Suitable for hands-on learners who enjoy metal work and fabrication."
+    },
+    cookery: {
+      name: "Cookery NC II",
+      desc: "Perfect for creative individuals passionate about food preparation and culinary arts."
+    },
+    css: {
+      name: "Computer Systems Servicing NC II",
+      desc: "Great for tech-oriented individuals who enjoy computers, networks, and troubleshooting."
+    },
+    dressmaking: {
+      name: "Dressmaking NC II",
+      desc: "Best for those interested in fashion design, tailoring, and garment construction."
+    }
+  };
+
+  let currentQuestion = 0;
+  const quizDiv = document.getElementById("quiz");
+
+  function loadQuestion() {
+    quizDiv.innerHTML = "";
+    const q = questions[currentQuestion];
+
+    const questionDiv = document.createElement("div");
+    questionDiv.className = "question";
+    questionDiv.innerHTML = `<h2>${q.question}</h2>`;
+
+    q.answers.forEach(answer => {
+      const btn = document.createElement("button");
+      btn.textContent = answer.text;
+      btn.onclick = () => {
+        scores[answer.career]++;
+        currentQuestion++;
+        currentQuestion < questions.length ? loadQuestion() : showResult();
+      };
+      questionDiv.appendChild(btn);
+    });
+
+    quizDiv.appendChild(questionDiv);
+  }
+
+  function showResult() {
+    quizDiv.style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    const bestCareer = Object.keys(scores).reduce((a, b) =>
+      scores[a] > scores[b] ? a : b
+    );
+
+    document.getElementById("career").textContent = careerInfo[bestCareer].name;
+    document.getElementById("description").textContent = careerInfo[bestCareer].desc;
+  }
+
+  loadQuestion();
+</script>
+
+</body>
+</html>
